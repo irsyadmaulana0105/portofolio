@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual QC for plastic film production — Irsyad Maulana</title>
+  <meta name="description" content="Case study: real-time speck detection on a moving plastic film roll, with a live monitoring dashboard for printed sheets.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .mon { border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 60px -32px rgba(0,0,0,.5); }
+    .mon-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+    .live { display: inline-flex; align-items: center; gap: 8px; color: var(--done); font-weight: 600; }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.2s infinite; }
+    .live.stop { color: var(--wip); } .live.stop::before { animation: none; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    .mon-body { display: grid; grid-template-columns: 1.7fr 1fr; }
+    @media (max-width: 900px) { .mon-body { grid-template-columns: 1fr; } }
+    .cam { position: relative; background: #0b0e14; border-right: 1px solid var(--line); }
+    .cam canvas { display: block; width: 100%; height: auto; }
+    .cam .tag { position: absolute; top: 10px; left: 12px; font: 600 .66rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.55); padding: 4px 9px; }
+    .side { display: flex; flex-direction: column; min-width: 0; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; }
+    .kpis div { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .kpis div:nth-child(odd) { border-right: 1px solid var(--line); }
+    .kpis b { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpis span { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .kpis .bad b { color: var(--wip); }
+    .panel-h { padding: 12px 20px 6px; font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .sheets { list-style: none; margin: 0; padding: 0 20px 14px; max-height: 190px; overflow: hidden; font-size: .85rem; }
+    .sheets li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .sheets .ok { color: var(--done); } .sheets .rej { color: var(--wip); font-weight: 600; }
+    .ctrl { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); font-size: .78rem; margin-top: auto; }
+    .ctrl label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .ctrl button { font: inherit; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: 8px 16px; background: none; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+    .ctrl button:hover { background: var(--ink); color: var(--bg); }
+    .log { list-style: none; margin: 0; padding: 0 20px 18px; font: .74rem var(--mono); max-height: 130px; overflow: hidden; color: var(--muted); }
+    .log li { padding: 3px 0; } .log .e { color: var(--wip); }
+    .strip { display: flex; gap: 3px; padding: 14px 20px; border-top: 1px solid var(--line); overflow: hidden; }
+    .strip i { flex: 0 0 14px; height: 30px; background: var(--done); opacity: .75; }
+    .strip i.r { background: var(--wip); opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">Irsyad Maulana</a>
+      <nav>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap case-hero">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="eyebrow">Computer Vision · Client work</p>
+      <h1>Visual QC for <em class="accent">plastic film production</em></h1>
+      <p class="lead">A camera above a moving roll of plastic film detects black specks in real time. A monitoring dashboard shows each sheet as it is printed, how many specks were found, and which sheets should be rejected.</p>
+      <dl class="meta-grid"><div><dt>Role</dt><dd>Data pipeline, model training, inference app, monitoring UI</dd></div><div><dt>Stack</dt><dd>Python, YOLOv8, OpenCV</dd></div><div><dt>Status</dt><dd>Prototype</dd></div><div><dt>Training data</dt><dd>52 real photos from the line</dd></div></dl>
+    </section>
+
+    <section class="wrap case-section">
+      <h2>Monitoring dashboard</h2>
+      <p>Watch the line as sheets are printed. Each sheet gets its own count and a pass / reject verdict, and every detection is logged with a time. Change the reject threshold or pause the line to see how it responds.</p>
+      <div class="mon" id="mon" style="margin-top:28px">
+        <div class="mon-bar">
+          <span class="live" id="state">Line running</span>
+          <span id="clock" style="color:var(--muted)"></span>
+        </div>
+        <div class="mon-body">
+          <div class="cam">
+            <canvas id="cv" width="960" height="540" aria-label="Simulated camera view of a moving film roll with detected specks"></canvas>
+            <span class="tag">CAM 1 · detection view</span>
+          </div>
+          <div class="side">
+            <div class="kpis">
+              <div><b id="k-sheets">0</b><span>Sheets printed</span></div>
+              <div class="bad"><b id="k-rej">0</b><span>Rejected</span></div>
+              <div><b id="k-specks">0</b><span>Specks found</span></div>
+              <div><b id="k-rate">0%</b><span>Reject rate</span></div>
+            </div>
+            <div class="panel-h">Latest sheets</div>
+            <ul class="sheets" id="sheets"></ul>
+            <div class="panel-h">Detection log</div>
+            <ul class="log" id="log"></ul>
+            <div class="ctrl">
+              <label>Reject at <input type="range" id="thr" min="1" max="6" value="3"> <b id="thr-v">3</b> specks</label>
+              <label>Speed <input type="range" id="spd" min="1" max="5" value="3"></label>
+              <button id="pause">Pause</button>
+            </div>
+          </div>
+        </div>
+        <div class="strip" id="strip" aria-label="Last sheets: green passed, amber rejected"></div>
+      </div>
+      <p class="fine"><strong>Simulated demo.</strong> This panel is generated in your browser to show the monitoring UI. It is not client footage or real production data, and the numbers are not results from the real line.</p>
+    </section>
+
+    <section class="wrap case-section">
+      <h2>The problem</h2>
+      <p>Specks are tiny and the film moves fast. Manual inspection misses them, and there were only a few dozen real defect photos to learn from.</p>
+    </section>
+
+    <section class="wrap case-section">
+      <h2>What I built</h2>
+      <ul class="decisions">
+        <li><h3>Real defect photos</h3><p>Training data comes from photos taken on the line and annotated with a custom tool, with boxes tightened automatically to the actual dark spot. Clean images are used as negative samples.</p></li>
+        <li><h3>Real-time inference app</h3><p>YOLOv8 on a USB camera with focus control, a speck count per sheet, MP4 recording, and evidence frame capture.</p></li>
+        <li><h3>Per-sheet verdict</h3><p>Counts are tied to the printed sheet, not to a time window, so operators see which exact sheet to pull from the line.</p></li>
+        <li><h3>Monitoring UI</h3><p>Live view with boxes, running totals, a sheet list, an event log, and an adjustable reject threshold.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap case-section">
+      <h2>Honest status</h2>
+      <p>Trained on 52 real photos. It works as a prototype but is not yet a production standard, and more real defect photos are the main thing it needs.</p>
+    </section>
+
+    <section class="wrap case-section next-case">
+      <a href="index.html#work">← All work</a>
+      <a href="ppe.html">PPE compliance detection →</a>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>© <span id="year"></span> Irsyad Maulana. Client names and data are withheld by agreement.</p></footer>
+
+  <script>
+  (() => {
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    const $ = (id) => document.getElementById(id);
+    const SHEET = 300;                 // px per printed sheet along the line
+    let offset = 0, running = true, sheetNo = 0, printed = 0, rejected = 0, specksTotal = 0;
+    let specks = [];                   // {x,y,r,sheet,seen}
+    const sheetCount = {};
+    const results = [];
+    let rnd = 1337; const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+
+    function spawn(sheet, x0) {
+      const n = rand() < .35 ? 0 : 1 + Math.floor(rand() * 5);
+      for (let i = 0; i < n; i++) specks.push({ x: x0 + 20 + rand() * (SHEET - 40), y: 90 + rand() * (H - 200), r: 2 + rand() * 3.2, sheet, seen: false, conf: .72 + rand() * .26 });
+    }
+    // pre-fill screen
+    for (let s = 0; s < 4; s++) { spawn(s, s * SHEET); }
+    sheetNo = 4; let nextX = 4 * SHEET;
+
+    function time() { return new Date().toLocaleTimeString("en-GB"); }
+    function log(msg, err) { const li = document.createElement("li"); if (err) li.className = "e"; li.textContent = time() + "  " + msg; $("log").prepend(li); while ($("log").children.length > 6) $("log").lastChild.remove(); }
+
+    function finishSheet(s) {
+      const n = sheetCount[s] || 0, thr = +$("thr").value, bad = n >= thr;
+      printed++; specksTotal += n; if (bad) rejected++;
+      results.unshift({ s, n, bad });
+      $("sheets").innerHTML = results.slice(0, 6).map(r => `<li><span>Sheet #${String(r.s + 1).padStart(4, "0")}</span><span>${r.n} speck${r.n === 1 ? "" : "s"}</span><span class="${r.bad ? "rej" : "ok"}">${r.bad ? "REJECT" : "PASS"}</span></li>`).join("");
+      const i = document.createElement("i"); if (bad) i.className = "r"; $("strip").prepend(i); while ($("strip").children.length > 60) $("strip").lastChild.remove();
+      $("k-sheets").textContent = printed; $("k-rej").textContent = rejected; $("k-specks").textContent = specksTotal;
+      $("k-rate").textContent = Math.round(rejected / printed * 100) + "%";
+      if (bad) log(`Sheet #${String(s + 1).padStart(4, "0")} rejected (${n} specks)`, true);
+    }
+
+    let lastT = performance.now();
+    function draw(now) {
+      const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
+      if (running) {
+        const dx = (+$("spd").value) * 40 * dt; offset += dx;
+        specks.forEach(s => s.x -= dx);
+        nextX -= dx;
+        if (nextX < W + 40) { spawn(sheetNo++, nextX); nextX += SHEET; }
+        // sheet leaves on the left edge -> printed
+        specks = specks.filter(s => s.x > -60);
+      }
+      // film background
+      const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#c9d2d8"); g.addColorStop(.5, "#dfe6ea"); g.addColorStop(1, "#bfc9d0");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // sheet boundaries (print registration marks)
+      const base = ((-offset % SHEET) + SHEET) % SHEET;
+      ctx.strokeStyle = "rgba(20,30,50,.35)"; ctx.fillStyle = "rgba(20,30,50,.5)"; ctx.font = "600 12px Inter, sans-serif"; ctx.lineWidth = 1.5;
+      for (let x = base; x < W; x += SHEET) {
+        ctx.beginPath(); ctx.moveTo(x, 40); ctx.lineTo(x, H - 40); ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillRect(x - 1, 30, 3, 12); ctx.fillRect(x - 1, H - 42, 3, 12);
+        const idx = Math.round((offset + x) / SHEET); ctx.fillText("SHEET " + String(idx + 1).padStart(4, "0"), x + 8, 26);
+      }
+      // detection zone
+      const zx0 = W * .08, zx1 = W * .92;
+      ctx.strokeStyle = "rgba(40,120,90,.7)"; ctx.lineWidth = 2; ctx.setLineDash([10, 6]); ctx.strokeRect(zx0, 56, zx1 - zx0, H - 112); ctx.setLineDash([]);
+      // specks + boxes
+      specks.forEach(s => {
+        ctx.fillStyle = "#15171c"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+        if (s.x > zx0 && s.x < zx1) {
+          if (!s.seen) { s.seen = true; sheetCount[s.sheet] = (sheetCount[s.sheet] || 0) + 1; log(`speck detected  conf ${s.conf.toFixed(2)}  sheet #${String(s.sheet + 1).padStart(4, "0")}`); }
+          ctx.strokeStyle = "#e0482f"; ctx.lineWidth = 2; ctx.strokeRect(s.x - s.r - 6, s.y - s.r - 6, s.r * 2 + 12, s.r * 2 + 12);
+          ctx.fillStyle = "#e0482f"; ctx.fillRect(s.x - s.r - 6, s.y - s.r - 22, 62, 16);
+          ctx.fillStyle = "#fff"; ctx.font = "600 11px Inter, sans-serif"; ctx.fillText("speck " + s.conf.toFixed(2), s.x - s.r - 3, s.y - s.r - 10);
+        }
+      });
+      // finish sheets once their right edge passes the left of zone
+      if (running) {
+        // sheet s finishes when its right edge is fully left of the zone start
+        for (let s = (results.length ? results[0].s + 1 : 0); ; s++) {
+          const right = (s + 1) * SHEET - offset;
+          if (right < zx0 && s < sheetNo) finishSheet(s); else break;
+        }
+      }
+      $("clock").textContent = time();
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+
+    $("thr").addEventListener("input", () => $("thr-v").textContent = $("thr").value);
+    $("pause").addEventListener("click", () => {
+      running = !running; $("pause").textContent = running ? "Pause" : "Resume";
+      $("state").textContent = running ? "Line running" : "Line paused"; $("state").classList.toggle("stop", !running);
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { running = false; $("pause").textContent = "Resume"; $("state").textContent = "Line paused"; $("state").classList.add("stop"); }
+    $("year").textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

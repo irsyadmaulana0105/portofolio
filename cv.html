@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CV — M. Irsyad Maulana</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1c1b19; font-size: 9.6pt; line-height: 1.42; margin: 0; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 14mm 15mm; } }
+  h1 { font-size: 24pt; margin: 0; letter-spacing: -.5px; }
+  .role { font-size: 11.5pt; color: #0f766e; font-weight: 600; margin: 2px 0 6px; }
+  .contact { color: #55524d; font-size: 9pt; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; color: #0f766e; border-bottom: 1.5px solid #0f766e; padding-bottom: 2px; margin: 13px 0 6px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 2px 0 6px; padding-left: 16px; }
+  li { margin-bottom: 1.5px; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+  .head span:last-child { font-weight: 400; color: #55524d; white-space: nowrap; }
+  .sub { color: #55524d; }
+  .stack { color: #55524d; font-weight: 400; font-size: 8.8pt; }
+  .skills { margin: 0; padding: 0; list-style: none; }
+  .skills li { margin-bottom: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0 24px; }
+  .todo { background: #fff3c4; }
+</style>
+</head>
+<body>
+  <h1>M. Irsyad Maulana</h1>
+  <p class="role">Software Engineer — Full-Stack &amp; Applied AI</p>
+  <p class="contact">085136880010 · irsyadmaulana0105@gmail.com · github.com/irsyadmaulana0105 · Portofolio: <span class="todo">[isi link Vercel]</span></p>
+
+  <h2>Ringkasan Profil</h2>
+  <p>Lulusan S1 Informatika Universitas Jember (2026). Membangun sistem bisnis (ERP, HRIS, e-commerce) dengan Laravel dan Next.js, serta solusi computer vision dan AI (deteksi objek, OCR, LLM/RAG) dengan Python. Terbiasa mengerjakan proyek dari perancangan skema database sampai deployment dengan Docker.</p>
+
+  <h2>Keahlian Teknis</h2>
+  <ul class="skills">
+    <li><strong>Backend &amp; API:</strong> PHP (Laravel), Python (FastAPI, Flask), Node.js, RESTful API, RBAC, multi-tenant, job queue</li>
+    <li><strong>Frontend:</strong> React, Next.js, Vue.js, Inertia.js, TypeScript, Tailwind CSS, PWA</li>
+    <li><strong>AI &amp; Computer Vision:</strong> YOLOv8, OpenCV, PyTorch, OCR (PaddleOCR, Tesseract), LLM lokal (Ollama), RAG, Whisper, NLP (BERTopic, IndoBERT)</li>
+    <li><strong>Database:</strong> PostgreSQL (pgvector), MySQL, SQLite, Redis, Prisma</li>
+    <li><strong>Infrastruktur:</strong> Docker, Docker Compose, GitHub Actions, Vercel, Linux, Git, AWS (EC2, S3)</li>
+    <li><strong>IoT:</strong> Arduino, ESP32, sensor</li>
+  </ul>
+
+  <h2>Pengalaman Kerja</h2>
+  <div class="item">
+    <div class="head"><span>Full-Stack Developer Intern</span><span>Agt 2026 – Sep 2026</span></div>
+    <div class="sub">PT Integrasi Bisnis Eksekutif</div>
+    <ul>
+      <li>Membangun platform e-commerce dengan Laravel, Inertia.js, dan Tailwind CSS.</li>
+      <li>Merancang dan mengimplementasikan REST API untuk integrasi payment gateway Midtrans.</li>
+      <li>Merancang skema relasional dan mengelola migrasi database MySQL.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span>Web Developer Intern</span><span>Jul 2025 – Agu 2025</span></div>
+    <div class="sub">Dinas Komunikasi dan Informatika</div>
+    <ul>
+      <li>Memelihara aplikasi web pemerintahan serta memantau ketersediaan database dan server Linux/Windows.</li>
+      <li>Menangani troubleshooting teknis dan administrasi environment jaringan.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span>Instruktur Robotika &amp; Technical Support</span><span class="todo">[cek tanggal]</span></div>
+    <div class="sub">SD MINU Pucang</div>
+    <ul>
+      <li>Mengajar dasar mikrokontroler (Arduino/ESP32), sensor, dan perakitan perangkat keras.</li>
+      <li>Mengelola pemeliharaan dan inventarisasi modul hardware.</li>
+    </ul>
+  </div>
+
+  <h2>Proyek Pilihan</h2>
+  <div class="item">
+    <div><strong>DocuLens — Pemrosesan Dokumen dengan AI</strong> <span class="stack">· Python, FastAPI, PostgreSQL + pgvector, Ollama, Next.js</span></div>
+    <ul>
+      <li>Pipeline receipt/invoice: OCR → ekstraksi LLM → validasi dan confidence → review manusia → tanya-jawab (RAG) dengan sitasi.</li>
+      <li>Setiap field hasil ekstraksi terhubung ke posisi sumbernya di dokumen; output LLM divalidasi dengan schema.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div><strong>ERP Servis &amp; Spare Part Industri</strong> <span class="stack">· Next.js 15, TypeScript, PostgreSQL, Prisma, Docker</span></div>
+    <ul>
+      <li>Modul pengadaan impor, stok gudang, work order mobile (PWA) untuk teknisi lapangan, quotation, dan invoice dengan termin pembayaran hingga 180 hari.</li>
+      <li>Role-based access, PDF quotation/invoice di server, notifikasi stok menipis, dan webhook pembayaran.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div><strong>Deteksi Kepatuhan APD dari CCTV</strong> <span class="stack">· Python, deteksi objek, OpenCV</span></div>
+    <ul>
+      <li>Mendeteksi pekerja tanpa helm, rompi, sepatu safety, sarung tangan, dan kacamata dari beberapa kamera.</li>
+      <li>Setiap pelanggaran dicatat dengan foto bukti dan alasan keputusan, lalu dikirim lewat webhook; 25 automated test.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div><strong>QC Visual Produksi Plastik</strong> <span class="stack">· YOLOv8, OpenCV</span></div>
+    <ul>
+      <li>Deteksi bintik hitam secara real-time pada gulungan plastik yang bergerak.</li>
+      <li>Membangun dataset dari 52 foto asli, termasuk alat anotasi sendiri.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div><strong>Patuh — Kepatuhan SOP dari Percakapan</strong> <span class="stack">· FastAPI, faster-whisper, Gemini, React PWA, ESP32</span></div>
+    <ul>
+      <li>Ditampilkan di DevFest Cloud Surabaya 2026 (WANI Builder Showcase).</li>
+      <li>Sensor jarak memicu perekaman; percakapan ditranskrip lalu diskor per aturan SOP secara deterministik.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div><strong>Aksara Nusa — Platform Edukasi Aksara Nusantara</strong> <span class="stack">· TypeScript, React, Vite, Hono, PWA</span></div>
+    <ul>
+      <li>Alih aksara Latin ↔ aksara Sunda dan Jawa dengan mesin berbasis aturan (TypeScript murni, tanpa dependensi); akurasi diuji terhadap kunci jawaban.</li>
+      <li>PWA dengan tiga permainan belajar (tebak aksara, susun kata, latihan menulis) dan progres tersimpan di perangkat.</li>
+    </ul>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Pendidikan</h2>
+      <div class="head"><span>Universitas Jember</span><span>2022 – 2026</span></div>
+      <div class="sub">Sarjana Komputer (S.Kom.) — Informatika</div>
+      <p>Fokus: Web Development, Software Engineering, Machine Learning</p>
+    </div>
+    <div>
+      <h2>Sertifikasi</h2>
+      <p><strong>AWS Academy Cloud Foundations</strong> — AWS Academy &amp; SEAL MSIB (2025/2026)</p>
+      <p><strong>Studi Independen Bersertifikat (SIB) — SEAL:</strong> infrastruktur IT, cloud computing, manajemen sistem</p>
+    </div>
+  </div>
+</body>
+</html>

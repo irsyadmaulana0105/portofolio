@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPE compliance detection from CCTV — Irsyad Maulana</title>
+  <meta name="description" content="Case study: detecting missing safety gear per worker from CCTV, with evidence photos and reasons.">
+  <meta property="og:title" content="PPE compliance detection from CCTV — Irsyad Maulana">
+  <meta property="og:description" content="Case study: detecting missing safety gear per worker from CCTV, with evidence photos and reasons.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="assets/ppe-ui-1.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">Irsyad Maulana</a>
+      <nav>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap case-hero">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="eyebrow">Computer Vision · Client work</p>
+      <h1>PPE compliance detection <em class="accent">from CCTV</em></h1>
+      <p class="lead">A system that watches CCTV feeds at mining and construction sites and flags workers who are missing required safety gear. Every alert comes with a photo and a plain reason, so a safety officer can check it in seconds.</p>
+      <dl class="meta-grid"><div><dt>Role</dt><dd>Design, model training, backend, web UI</dd></div><div><dt>Stack</dt><dd>Python, YOLO, OpenCV</dd></div><div><dt>Status</dt><dd>Technical prototype</dd></div><div><dt>Tests</dt><dd>25 automated tests</dd></div></dl>
+    </section>
+    <section class="wrap case-section">
+      <h2>See it running</h2>
+      <div class="gallery"><figure><img src="assets/ppe-ui-1.webp" alt="Pantau APD dashboard: six workers tracked on a concrete pour, with helmet, vest and boot checks per person"><figcaption>Live view: each person is tracked and gear is checked per body part</figcaption></figure><figure><img src="assets/ppe-ui-2.webp" alt="Pantau APD dashboard: four bricklayers tracked with per-gear counts in the sidebar"><figcaption>Sidebar totals update with every frame</figcaption></figure></div>
+      <p class="fine">Screens captured from the running app on sample photos from the Ultralytics Construction-PPE dataset (CC BY 4.0), not from a client site. "Belum jelas" means the system will not guess when a body part is too small or hidden.</p>
+    </section>
+    <section class="wrap case-section">
+      <h2>The problem</h2>
+      <p>Safety officers cannot watch every camera all day. A missing helmet is usually noticed after an incident, not before.
+      Off-the-shelf detectors only say "helmet" or "no helmet" somewhere in the frame. They do not say <em>which person</em>,
+      do not explain why, and raise the same alarm again on every frame.</p>
+    </section>
+    <section class="wrap case-section">
+      <h2>How it works</h2>
+      <p class="flow" data-icons="video,user,eye,layers,list,alert,send">CCTV / RTSP stream → person detection → PPE detection → match gear to each person → rule table → violation + evidence photo → webhook &amp; dashboard</p>
+    </section>
+    <section class="wrap case-section">
+      <h2>Screens</h2>
+      <div class="gallery"><figure><img src="assets/ppe-live.webp" alt="Live view with boxes and labels per worker"><figcaption>Live · annotated video per camera, people seen, detection fps</figcaption></figure><figure><img src="assets/ppe-violations.webp" alt="List of violations with cropped photos"><figcaption>Violations · one card per alert with photo, time and reason</figcaption></figure><figure><img src="assets/ppe-record.webp" alt="Scenario picker for recording test clips"><figcaption>Record data · scripted test scenarios with the alarm each one should raise</figcaption></figure></div>
+      <p class="fine">Image from the Ultralytics Construction-PPE dataset (CC BY 4.0). The people shown are from a public dataset, not from a client site.</p>
+    </section>
+    <section class="wrap case-section">
+      <h2>Key decisions</h2>
+      <ol class="decisions"><li><h3>Judge people, not frames</h3><p>One model finds people, another finds gear. Gear is then matched to the body it sits on, so the verdict is per worker: "#14 without helmet and vest".</p></li><li><h3>Every alarm states its reason</h3><p>A rule table decides each case and records why: a "no helmet" detection, or no helmet found in the head area. Officers can trust or dismiss an alert quickly.</p></li><li><h3>Track people so one person is one alarm</h3><p>A tracker keeps the same ID across frames. A worker who stays in view raises one alert, not hundreds.</p></li><li><h3>A new model must pass a gate</h3><p>A retrained model only replaces the current one if no class drops by more than 0.05 mAP. Three later versions failed the gate and were not deployed.</p></li><li><h3>Refuse to guess</h3><p>Dark shoes are not always safety shoes, and masks are not supported by the model. In those cases the system answers "unknown" instead of inventing a result.</p></li><li><h3>Test with scripted scenarios</h3><p>The web UI records clips for named scenarios (helmet carried in hand, hijab without helmet, two people crossing) together with the alarm each should raise.</p></li></ol>
+    </section>
+    <section class="wrap case-section">
+      <h2>Results</h2>
+      <p>Accuracy of the active model (mAP50). The first row is the dataset it was trained on; the second is a separate public dataset it never saw, which is the more honest number.</p>
+      <table class="metrics">
+        <thead><tr><th>Evaluation set</th><th>Helmet</th><th>Vest</th><th>Boots</th><th>Gloves</th><th>Goggles</th></tr></thead>
+        <tbody>
+          <tr><td>Same-source validation (200 images)</td><td>0.88</td><td>0.94</td><td>0.82</td><td>0.85</td><td>0.96</td></tr>
+          <tr><td>Separate dataset, test split (80 images)</td><td>0.91</td><td>0.76</td><td>0.92</td><td class="low">0.56</td><td class="low">0.20</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Helmet and vest are reliable enough to alert on. Gloves and goggles are not yet, so the default rule only requires helmet and vest.
+      The system has not been tested on live cameras at a real site.</p>
+    </section>
+
+    <section class="wrap case-section">
+      <div class="next-case">
+        <a href="index.html#work">← All work</a>
+        <a href="erp.html">Next: ERP for a service company →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>© <span id="year"></span> Irsyad Maulana. Client names and data are withheld by agreement.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

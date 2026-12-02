@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irsyad Maulana — Software Engineer</title>
+  <meta name="description" content="Software engineer building business systems, computer vision, and applied AI for real operations.">
+  <meta property="og:title" content="Irsyad Maulana — Software Engineer">
+  <meta property="og:description" content="Case studies in ERP, computer vision, and applied AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ppe-ui-1.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Intro gate: once per session, home page only, never with reduced motion or a deep link. The overlay itself is built in script.js ("INTRO" section). -->
+  <script>try{if(!sessionStorage.getItem("im-intro")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("intro-on");setTimeout(function(){d.classList.remove("intro-on","intro-out")},5000)}}catch(e){}</script>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">Irsyad Maulana</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">Hello, I'm</p>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <h1 class="name">M. Irsyad <em class="accent">Maulana</em></h1>
+          <p class="role">Software Engineer · Full-Stack &amp; Applied AI</p>
+          <p class="tagline">I build systems that run real operations: ERP, computer vision, and applied AI.</p>
+          <p class="lead">
+            Informatics graduate from Universitas Jember (2026). I take a messy business process,
+            from warehouse stock and work orders to CCTV safety checks and document AI,
+            and turn it into software people use every day. Most of my work is for clients, so the
+            case studies below leave out names and data and focus on the problem, the design, and the result.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#work">See case studies</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="profile" aria-label="Background">
+          <dl>
+            <div><dt>Based in</dt><dd>Indonesia</dd></div>
+            <div><dt>Education</dt><dd>S.Kom. Informatics, Universitas Jember<br><span>2022 – 2026</span></dd></div>
+            <div><dt>Experience</dt><dd>Full-stack intern (e-commerce &amp; payments) · Web developer intern at a government communications office · Robotics instructor</dd></div>
+            <div><dt>Focus</dt><dd>Laravel &amp; Next.js systems, Python computer vision, LLM &amp; RAG</dd></div>
+            <div><dt>Credentials</dt><dd>AWS Academy Cloud Foundations</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="play" id="play" aria-label="Interactive avatar">
+        <p class="play-hint"><span class="desk-only">Move with <kbd>A</kbd> <kbd>D</kbd> or arrow keys · <kbd>Space</kbd> to jump · or click the ground</span><span class="touch-only">Tap the ground to walk · tap the avatar to jump</span></p>
+        <button class="blk" style="left:14%" data-tip="Laravel · PHP"><span>?</span></button>
+        <button class="blk" style="left:32%" data-tip="Next.js · TypeScript"><span>?</span></button>
+        <button class="blk" style="left:50%" data-tip="Python · FastAPI"><span>?</span></button>
+        <button class="blk" style="left:68%" data-tip="YOLOv8 · OpenCV"><span>?</span></button>
+        <button class="blk" style="left:86%" data-tip="LLM · RAG · OCR"><span>?</span></button>
+        <div class="tip" id="tip" aria-live="polite"></div>
+        <div class="avatar" id="avatar" aria-hidden="true">
+          <div class="shadow"></div>
+          <div class="body">
+            <div class="head"><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div>
+            <div class="torso"><b>IM</b></div>
+            <div class="arm l"></div><div class="arm r"></div>
+            <div class="leg l"></div><div class="leg r"></div>
+          </div>
+        </div>
+        <div class="floor"></div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>15+</dt><dd>projects built</dd></div>
+        <div><dt>4</dt><dd>domains: ERP, CV, AI, web</dd></div>
+        <div><dt>Full-stack</dt><dd>from schema to deployment</dd></div>
+      </dl>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>LARAVEL</span><span>NEXT.JS</span><span>PYTHON</span><span>YOLOV8</span><span>FASTAPI</span><span>POSTGRESQL</span><span>REACT</span><span>LLM + RAG</span><span>OPENCV</span><span>DOCKER</span><span>LARAVEL</span><span>NEXT.JS</span><span>PYTHON</span><span>YOLOV8</span><span>FASTAPI</span><span>POSTGRESQL</span><span>REACT</span><span>LLM + RAG</span><span>OPENCV</span><span>DOCKER</span></div></div>
+
+    <!-- WORK -->
+    <section id="work" class="wrap section">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="ai">Applied AI</button>
+          <button class="chip" data-filter="cv">Computer Vision</button>
+          <button class="chip" data-filter="biz">Business Systems</button>
+          <button class="chip" data-filter="product">Product</button>
+        </div>
+      </div>
+      <p class="note">
+        <span class="badge client">Client work</span> details anonymized under NDA ·
+        <span class="badge gov">Ministry project</span> built for a government ministry ·
+        <span class="badge personal">Personal</span> my own project
+      </p>
+
+      <div class="grid">
+
+        <!-- 1. DocuLens -->
+        <article class="card featured" data-cat="ai">
+          <div class="card-top">
+            <span class="badge personal">Personal</span>
+            <span class="status wip">In progress</span>
+          </div>
+          <h3>DocuLens — Document AI with citations</h3>
+          <p class="summary">An end-to-end pipeline that reads receipts and invoices, extracts structured data with a local LLM, flags uncertain fields for human review, and answers questions with citations back to the source.</p>
+          <p class="flow" data-icons="upload,scan,cpu,check,user,search">Upload → OCR → LLM extraction → validation &amp; confidence → human review → RAG with citations</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Teams still type receipt and invoice data by hand. Off-the-shelf "AI extraction" returns confident-looking JSON with no way to tell which fields are wrong or where a value came from.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Pipeline stages as separate typed functions (Pydantic), so the OCR engine or model can be swapped without touching the rest.</li>
+              <li>A provider-agnostic <code>LLMClient</code> interface with a disk cache keyed by document, model, and prompt version, making experiments repeatable and cheap.</li>
+              <li>Every extracted field is linked to the OCR lines it came from, so a reviewer can see the source box on the image.</li>
+              <li>OCR text is treated as untrusted input (prompt-injection safe): it never mixes with system instructions, and all LLM output is schema-validated with retries.</li>
+              <li>An evaluation plan with separate experiments for OCR quality, extraction accuracy, and confidence calibration, so I can measure progress instead of guessing.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Python, FastAPI, PostgreSQL + pgvector, PaddleOCR / Tesseract, Ollama (local LLM, embeddings, VLM), Next.js, Docker Compose.</p>
+          </details>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>LLM</li><li>OCR</li><li>RAG</li><li>pgvector</li></ul>
+        </article>
+
+        <!-- 2. Service & spare-parts ERP -->
+        <article class="card featured" data-cat="biz">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status done">Delivered</span>
+          </div>
+          <h3>ERP for an industrial service &amp; spare-parts company</h3>
+          <p class="summary">One system for imported parts procurement, warehouse stock, mobile work orders for field technicians, quotations, and invoicing with payment terms of up to 180 days.</p>
+          <figure class="shots browser">
+            <img src="assets/erp-work-orders.webp" alt="Work order list with customer, unit, schedule, mechanic and status (sample data)">
+            <figcaption>Work orders with sample data</figcaption>
+          </figure>
+          <p class="flow" data-icons="truck,box,clipboard,file,pen,file,card">Import PO → stock → field work order (mobile) → quotation → signed approval → invoice PDF → payment tracking</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Procurement, stock, field jobs, and billing lived in spreadsheets and chat. Nobody had a reliable view of stock, open jobs, or receivables on long payment terms.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Delivered in six phases: foundation, auth &amp; role-based access, procurement &amp; mobile work orders, quotation &amp; invoicing, financial monitoring, then security hardening and production deployment.</li>
+              <li>A mobile-first PWA so field teams can run and close work orders on site.</li>
+              <li>Server-side PDF generation for quotations and invoices, with signed approvals and reimbursement recaps.</li>
+              <li>Low-stock alerts, payment webhooks, notifications, backups, and a Dockerized deployment.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Next.js 15 (App Router), React 19, TypeScript, PostgreSQL 16, Prisma, Tailwind CSS, pdf-lib, Docker.</p>
+          </details>
+          <a class="case-link" href="erp.html">Full case study</a>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>PWA</li></ul>
+        </article>
+
+        <!-- Aksara Nusa -->
+        <article class="card featured" data-cat="product">
+          <div class="card-top">
+            <span class="badge gov">Ministry project</span>
+            <span class="status done">Live PWA</span>
+          </div>
+          <h3>Aksara Nusa — learn Indonesia's traditional scripts</h3>
+          <p class="summary">A PWA that transliterates between Latin and the Sundanese and Javanese scripts, with games for guessing letters, building words, and practicing writing.</p>
+          <figure class="shots phones">
+            <img src="assets/aksara-home.webp" alt="Aksara Nusa home screen with daily target and script menu">
+            <img src="assets/aksara-translit.webp" alt="Transliteration from Latin to Javanese script">
+            <img src="assets/aksara-game.webp" alt="Guess-the-letter game for Sundanese script">
+            <img src="assets/aksara-words.webp" alt="Word-building game: arrange Javanese script tiles to spell the word kuping">
+            <figcaption>Home with daily target · transliteration · guess the letter · build words</figcaption>
+          </figure>
+          <p class="flow" data-icons="type,swap,book">Latin text ⇄ rule-based engine ⇄ Sundanese / Javanese script</p>
+          <details>
+            <summary>Read case study</summary>
+            <div class="out" aria-label="What the app produces">
+              <div><b>Type</b><p>"sugeng enjing" in Latin letters</p><i>→</i><b>Get</b><p>The same text in Javanese script, with a tap on any glyph showing how it is read</p></div>
+              <div><b>Play</b><p>Guess letters, build words, practice writing</p><i>→</i><b>Get</b><p>A daily target: 10 correct answers (7/10 in the screenshot) keep your streak, and one missed day is forgiven</p></div>
+            </div>
+            <h4>Goal</h4>
+            <p>Developed as a government ministry project. Make traditional Indonesian scripts approachable for students, with transliteration that is actually correct.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A rule-based transliteration engine in pure TypeScript with zero dependencies, packaged separately from the app.</li>
+              <li>Accuracy measured against an answer key, with round-trip tests in both directions.</li>
+              <li>Three learning games, progress saved on the device, and light/dark themes styled after each region's textile motifs.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>TypeScript, React, Vite, Hono, Vitest, PWA.</p>
+          </details>
+          <a class="case-link" href="aksara.html">Full case study with video &amp; screens</a>
+          <ul class="tags"><li>TypeScript</li><li>React</li><li>PWA</li><li>Education</li></ul>
+        </article>
+
+        <!-- 3. PPE compliance -->
+        <article class="card" data-cat="cv">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status wip">Prototype</span>
+          </div>
+          <h3>PPE compliance detection from CCTV</h3>
+          <p class="summary">Reads CCTV feeds at mining and construction sites and flags workers missing required safety gear, with a photo and an explanation for every violation.</p>
+          <figure class="shots browser">
+            <img src="assets/ppe-ui-1.webp" alt="Pantau APD dashboard tracking six workers, with helmet, vest and boot checks per person">
+            <img src="assets/ppe-ui-2.webp" alt="Pantau APD dashboard with per-gear totals in the sidebar">
+            <figcaption>Pantau APD dashboard on sample photos · Ultralytics Construction-PPE dataset (CC BY 4.0)</figcaption>
+          </figure>
+          <p class="flow" data-icons="video,eye,list,alert,send">CCTV stream → person &amp; PPE detection → rule table → violation + evidence photo → webhook</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Safety officers can't watch every camera. Missing helmets and vests are usually found after an incident, not before.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A Python module and CLI that checks helmets, vests, safety shoes, gloves, and glasses across multiple cameras.</li>
+              <li>An explicit decision table, so each violation records <em>why</em> it was flagged, not just a score.</li>
+              <li>Webhook events so the alerts can feed any existing system.</li>
+              <li>A browser dashboard with annotated live video per camera, a violation list with evidence photos, and a tool for recording test clips.</li>
+              <li>25 automated tests, plus video and multi-camera runs.</li>
+            </ul>
+            <h4>Honest status</h4>
+            <p>Helmet and vest accuracy is good. Glasses and gloves are still weak. Not yet tested on live RTSP cameras on site.</p>
+            <h4>Stack</h4>
+            <p>Python, object detection models, OpenCV, YAML config, webhooks.</p>
+          </details>
+          <a class="case-link" href="ppe.html">Full case study with video &amp; screens</a>
+          <ul class="tags"><li>Python</li><li>Object detection</li><li>OpenCV</li><li>CCTV</li></ul>
+        </article>
+
+        <!-- 4. Plastic QC -->
+        <article class="card" data-cat="cv">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status wip">Prototype</span>
+          </div>
+          <h3>Visual QC for plastic film production</h3>
+          <p class="summary">A camera above a moving roll of plastic film detects black specks in real time, so defects are caught on the line instead of at the customer.</p>
+          <p class="flow" data-icons="camera,cpu,hash,video">USB camera → YOLOv8 → speck count per sheet → recording &amp; evidence frames</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Specks are tiny and the film moves fast. Manual inspection misses them, and there were only a few dozen real defect photos to learn from.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A data pipeline built for a small dataset of real photos: a custom annotation tool and automatic box tightening to the actual dark spot.</li>
+              <li>Training in Colab with YOLOv8, using clean images as negative samples.</li>
+              <li>A real-time inference app with focus control, per-sheet counting, MP4 recording, and frame capture.</li>
+              <li>A monitoring dashboard that shows each sheet as it is printed, with detections, a pass / reject verdict, and an event log.</li>
+            </ul>
+            <h4>Honest status</h4>
+            <p>Trained on 52 real photos. It works as a prototype but is not yet a production standard.</p>
+            <h4>Stack</h4>
+            <p>Python, YOLOv8 (Ultralytics), OpenCV, Google Colab.</p>
+          </details>
+          <a class="case-link" href="qc.html">Live monitoring demo</a>
+          <ul class="tags"><li>YOLOv8</li><li>OpenCV</li><li>Real data</li><li>Real-time</li></ul>
+        </article>
+
+        <!-- 5. Patuh -->
+        <article class="card featured" data-cat="ai">
+          <div class="card-top">
+            <span class="badge personal">Personal</span>
+            <span class="status done">Showcase demo</span>
+          </div>
+          <h3>Patuh — SOP compliance from conversations</h3>
+          <p class="summary">Checks whether retail staff follow upselling and cross-selling SOPs by transcribing and scoring real customer conversations. Built for the DevFest Cloud Surabaya 2026 builder showcase.</p>
+          <figure class="shots quad">
+            <img src="assets/patuh-ringkasan.webp" alt="Patuh owner dashboard: compliance summary with average score, daily trend and the SOP rules most often missed">
+            <img src="assets/patuh-detail.webp" alt="One recording: transcript with SOP steps highlighted, and a rule-by-rule checklist showing which steps were met">
+            <img src="assets/patuh-rekaman.webp" alt="Recordings list with cashier, duration, status and score per conversation">
+            <img src="assets/patuh-aturan.webp" alt="SOP rules page with weights and a context description for each rule">
+            <figcaption>Summary · one conversation checked rule by rule · recordings · SOP rules. Fictional demo data, no real staff or customers.</figcaption>
+          </figure>
+          <figure class="shots phones patuh-phones">
+            <img src="assets/patuh-hp-pin.webp" alt="Cashier phone: sign in with a PIN pad">
+            <img src="assets/patuh-hp-rekam.webp" alt="Cashier phone: one big Start shift button, with the cashier on duty shown">
+            <figcaption>Cashier phone: sign in with a PIN, then one big button to start the shift. Audio is recorded only between Start and Finish.</figcaption>
+          </figure>
+          <p class="flow" data-icons="radio,mic,text,list,message,chart">Proximity sensor (ESP32) → recorder → Whisper transcription → rule-based SOP score → AI coaching note → dashboard</p>
+          <details>
+            <summary>Read case study</summary>
+            <div class="out" aria-label="What the app produces">
+              <div><b>Record</b><p>A cashier–customer conversation at the counter, started by the distance sensor</p><i>→</i><b>Get</b><p>A transcript with each SOP step highlighted, a score out of 100, and a checklist of what was said or missed</p></div>
+              <div><b>Review</b><p>Owner opens the summary</p><i>→</i><b>Get</b><p>Average score, compliance rate, and the rules staff miss most, so coaching goes where it matters</p></div>
+            </div>
+            <h4>Problem</h4>
+            <p>SOP audits in retail are manual, small-sample, subjective, and arrive days late.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Hardware to software: an ESP32 with a distance sensor starts a recording session when a customer is at the counter.</li>
+              <li>Speech-to-text with faster-whisper, then a <strong>deterministic</strong> score that can be explained rule by rule.</li>
+              <li>The LLM only writes the coaching narrative. If it is down, the system still scores and the demo still runs.</li>
+              <li>Humans can correct transcripts, and the original Whisper text is always kept.</li>
+              <li>React PWA dashboard: summary, live view, recordings, SOP rules, and a phone recorder.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Python, FastAPI, faster-whisper, Gemini, React PWA, ESP32 firmware, Docker.</p>
+          </details>
+          <ul class="tags"><li>Speech-to-text</li><li>FastAPI</li><li>React</li><li>ESP32</li><li>LLM</li></ul>
+        </article>
+
+        <!-- 6. Procurement agent -->
+        <article class="card" data-cat="ai">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status done">In use internally</span>
+          </div>
+          <h3>Procurement automation agent</h3>
+          <p class="summary">Finds suppliers on B2B marketplaces, sends inquiries by email and WhatsApp, and follows up automatically, all from one dashboard.</p>
+          <figure class="shots browser">
+            <img src="assets/procurement-dashboard.webp" alt="Procurement dashboard with supplier table and reply statistics (sample data)">
+            <figcaption>Dashboard with sample data</figcaption>
+          </figure>
+          <p class="flow" data-icons="search,layers,user,send,mail,repeat">Keyword → supplier scraping → contact enrichment → inquiry (email / WhatsApp) → inbox monitoring → auto follow-up</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>The purchasing team spent hours searching suppliers, copying contacts, and chasing replies by hand.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Scrapers for two major B2B marketplaces, plus contact extraction from supplier profiles.</li>
+              <li>A Gmail agent and a WhatsApp agent (QR login, no paid API) that send inquiries, read replies, and follow up.</li>
+              <li>A local web dashboard to search, edit contacts in a table, preview messages, and track replies.</li>
+              <li>A CLI orchestrator that ties all modules together, with atomic JSON storage and phone-number normalization.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Python, Flask, web scraping, Gmail API, WhatsApp Web automation, pytest.</p>
+          </details>
+          <ul class="tags"><li>Python</li><li>Automation</li><li>Scraping</li><li>Flask</li></ul>
+        </article>
+
+        <!-- 7. HRIS -->
+        <article class="card" data-cat="biz">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status done">In production</span>
+          </div>
+          <h3>Multi-tenant HRIS with face-recognition attendance</h3>
+          <p class="summary">An HR system with face-verified attendance for multiple companies, plus finance, CRM, production, warehouse, and letter modules.</p>
+          <p class="flow" data-icons="user,server,grid,chart">Attendance app (face check) → multi-tenant API → HR &amp; ERP modules → reports</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Attendance fraud (buddy punching) and separate tools for every department.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A multi-tenant REST API where each company's data is isolated.</li>
+              <li>A React attendance app connected to a separate face-recognition service.</li>
+              <li>Strict biometric data rules: face data never goes into logs, API responses, or the repository.</li>
+              <li>Feature tests required for every attendance change, and append-only database migrations.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Laravel 13 (PHP 8.4), React 19 + Vite + TypeScript, Node face-recognition service.</p>
+          </details>
+          <ul class="tags"><li>Laravel</li><li>React</li><li>Face recognition</li><li>Multi-tenant</li></ul>
+        </article>
+
+        <!-- 8. Production control -->
+        <article class="card" data-cat="biz">
+          <div class="card-top">
+            <span class="badge client">Industry project</span>
+            <span class="status done">Deployed</span>
+          </div>
+          <h3>Production control for a machining workshop</h3>
+          <p class="summary">Tracks job orders, schedules machines against real working hours, collects operator daily reports and downtime, and turns it all into machine utilization.</p>
+          <figure class="shots browser">
+            <img src="assets/production-timeline.webp" alt="Production timeline showing job orders scheduled across machines (sample data)">
+            <figcaption>Production timeline with sample data</figcaption>
+          </figure>
+          <p class="flow" data-icons="clipboard,calendar,file,clock,chart">Job order → machine scheduling → operator daily report → downtime log → utilization dashboard</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>The workshop could not see how busy each machine really was or why jobs ran late.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Genetic Algorithm scheduling that respects actual shift hours and machine conflicts, and puts urgent job orders first.</li>
+              <li>Operator reporting and downtime logging that feed a production overview and utilization metrics.</li>
+              <li>Deployed as serverless PHP on Vercel with SQLite, keeping hosting simple and cheap.</li>
+              <li>Full documentation: architecture, data model, local setup, and deployment notes.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Laravel 13, Blade, SQLite, Vercel.</p>
+          </details>
+          <ul class="tags"><li>Laravel</li><li>Scheduling</li><li>Manufacturing</li></ul>
+        </article>
+
+        <!-- 9. Tire management -->
+        <article class="card" data-cat="cv">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status wip">Prototype</span>
+          </div>
+          <h3>Truck tire inspection from driver photos</h3>
+          <p class="summary">Drivers photograph tires, a model spots wear, punctures, cracks, and bulges, and the system keeps a history per tire and raises risk alerts.</p>
+          <figure class="shots duo">
+            <img class="desk" src="assets/tire-search.webp" alt="Tire search page listing serial, brand, size and status (seed data)">
+            <img class="phone" src="assets/tire-report-form.webp" alt="Driver's tire report form on a phone">
+            <figcaption>Driver report form and tire list with seed data</figcaption>
+          </figure>
+          <p class="flow" data-icons="camera,check,layers,cpu,clock,alert">Driver form + photo → quality check (blur / dark) → queue → damage model → per-tire history → alerts</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Fleets with heavy trucks find tire damage too late, and there is no history of which tire was where.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A driver reporting flow with a photo-quality gate that rejects blurry or dark photos before processing.</li>
+              <li>A web app plus a separate ML service connected by a job queue, so the model can be upgraded independently.</li>
+              <li>Rule-based risk alerts and history pages per tire and per truck.</li>
+              <li>Baseline model work using public CC0 datasets.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Laravel, Python FastAPI, PyTorch, OpenCV, job queues.</p>
+          </details>
+          <ul class="tags"><li>Laravel</li><li>FastAPI</li><li>PyTorch</li><li>Fleet</li></ul>
+        </article>
+
+        <!-- 10. KoreGrid -->
+        <article class="card" data-cat="biz">
+          <div class="card-top">
+            <span class="badge personal">Personal</span>
+            <span class="status done">Complete</span>
+          </div>
+          <h3>KoreGrid — B2B multi-warehouse supply portal</h3>
+          <p class="summary">Corporate buyers order from several warehouses at tier-based prices. Orders go through finance approval and warehouse fulfillment, then end in an invoice.</p>
+          <figure class="shots browser">
+            <img src="assets/koregrid-catalog.webp" alt="Product catalog with tier pricing, MOQ and stock per warehouse (demo data)">
+            <img src="assets/koregrid-login.webp" alt="KoreGrid sign-in page">
+            <figcaption>Sign-in page and catalog with demo data</figcaption>
+          </figure>
+          <p class="flow" data-icons="lock,pen,box,truck,file">Draft PO (stock locked) → finance approval → packing → shipping → invoice PDF</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Goal</h4>
+            <p>Show software engineering, DevOps, and security practices together in one realistic B2B domain.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Tier pricing (Gold / Silver / Bronze) and MOQ calculated on the server. The client only sends product, warehouse, and quantity.</li>
+              <li>Stock locking when a draft PO is created to prevent overselling.</li>
+              <li>Segregation of duties: whoever creates a PO cannot approve it.</li>
+              <li>RBAC with four roles and an audit trail for sensitive changes and login attempts.</li>
+              <li>A Docker Compose stack (app, queue, scheduler, nginx, Postgres, Redis) with GitHub Actions CI and static analysis.</li>
+            </ul>
+            <h4>Stack</h4>
+            <p>Laravel 12, Vue 3, Inertia.js, Tailwind CSS 4, PostgreSQL 16, Redis 7, Docker, GitHub Actions.</p>
+          </details>
+          <ul class="tags"><li>Laravel</li><li>Vue</li><li>Redis</li><li>Docker</li><li>CI/CD</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap section">
+      <div class="about">
+        <h2>About</h2>
+        <div>
+          <p>I'm a software engineer from Indonesia with a degree in Informatics from Universitas Jember (2026).
+          I like work where software meets a physical process: a workshop, a warehouse, a camera on a production line.</p>
+          <p>I build the whole thing, from the database schema to deployment, and I write down what works, what doesn't,
+          and how I measured it. The case studies above include the numbers that are not flattering, because those are the ones worth knowing.</p>
+          <ul>
+            <li><span>2026</span><span>Showcased <strong>Patuh</strong> at DevFest Cloud Surabaya (WANI Builder Showcase)</span></li>
+            <li><span>2026</span><span>Full-stack developer intern: e-commerce platform with payment gateway integration</span></li>
+            <li><span>2026</span><span>B.Sc. in Informatics, Universitas Jember · AWS Academy Cloud Foundations</span></li>
+            <li><span>2025</span><span>Web developer intern at a regional government communications office</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="wrap section">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div>
+          <h3>Backend</h3>
+          <p>Python (FastAPI, Flask), PHP (Laravel), Node.js, REST APIs, job queues, multi-tenancy, RBAC</p>
+        </div>
+        <div>
+          <h3>Frontend</h3>
+          <p>React, Next.js, Vue, TypeScript, Tailwind CSS, Inertia.js, PWA</p>
+        </div>
+        <div>
+          <h3>Data</h3>
+          <p>PostgreSQL, pgvector, MySQL, SQLite, Redis, Prisma, SQLAlchemy</p>
+        </div>
+        <div>
+          <h3>Computer Vision</h3>
+          <p>YOLOv8, OpenCV, PyTorch, dataset annotation, CCTV / RTSP</p>
+        </div>
+        <div>
+          <h3>Applied AI</h3>
+          <p>Local LLMs (Ollama), structured output, RAG, OCR, Whisper speech-to-text, evaluation</p>
+        </div>
+        <div>
+          <h3>Delivery</h3>
+          <p>Docker, Docker Compose, GitHub Actions, Vercel, VPS, IoT (ESP32)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap section contact">
+      <h2>Let's talk</h2>
+      <p class="lead">Most of my client work can't be shown publicly, but I'm happy to walk through the architecture and decisions in a call.</p>
+
+      <div class="contact-grid">
+        <aside class="player" aria-label="Availability">
+          <p class="avail"><i></i> Open to work</p>
+          <h3>M. Irsyad Maulana</h3>
+          <p class="player-sub">Software Engineer · Full-Stack &amp; Applied AI</p>
+          <dl>
+            <div><dt>Looking for</dt><dd>Full-time · Internship · Freelance</dd></div>
+            <div><dt>Location</dt><dd>Indonesia · WIB (UTC+7)</dd></div>
+            <div><dt>Languages</dt><dd>Bahasa Indonesia · English</dd></div>
+            <div><dt>Reply time</dt><dd>Usually within 1 day</dd></div>
+          </dl>
+          <a class="btn primary" href="cv.pdf" download>Download CV (PDF)</a>
+        </aside>
+
+        <div class="channels">
+          <div class="ch-row">
+            <a class="ch ch-mail" href="mailto:irsyadmaulana0105@gmail.com?subject=Hello%20Irsyad"><b>Email</b><span>Best for detailed messages</span></a>
+            <a class="ch ch-wa" href="https://wa.me/6285136880010?text=Halo%20Irsyad%2C%20saya%20lihat%20portofolio%20Anda..." target="_blank" rel="noopener"><b>WhatsApp</b><span>Chat directly</span></a>
+            <a class="ch ch-gh" href="https://github.com/irsyadmaulana0105" target="_blank" rel="noopener"><b>GitHub</b><span>See my code</span></a>
+          </div>
+
+          <h3 class="ch-title">You can reach out about</h3>
+          <ul class="topics">
+            <li><b>Job or internship</b><span>Full-stack, backend, or applied AI roles</span></li>
+            <li><b>ERP &amp; business systems</b><span>Procurement, warehouse, work orders, invoicing</span></li>
+            <li><b>Computer vision &amp; AI</b><span>Detection, OCR, LLM + RAG prototypes</span></li>
+            <li><b>Collaboration</b><span>Side projects, hackathons, talks</span></li>
+          </ul>
+
+          <form class="quick" id="quick">
+            <h3 class="ch-title">Or write a quick message</h3>
+            <div class="quick-row">
+              <input name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
+              <input name="from" type="email" placeholder="Your email" required autocomplete="email" aria-label="Your email">
+            </div>
+            <textarea name="msg" rows="4" placeholder="What would you like to talk about?" required aria-label="Message"></textarea>
+            <div class="quick-actions">
+              <button class="btn primary" type="submit">Send by email</button>
+              <button class="btn" type="button" id="quick-wa">Send by WhatsApp</button>
+            </div>
+            <p class="fine">This opens your email app or WhatsApp with the message filled in. Nothing is sent to a server.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© <span id="year"></span> Irsyad Maulana. Client names and data are withheld by agreement.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
