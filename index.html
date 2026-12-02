@@ -289,7 +289,7 @@
             <img src="assets/patuh-hp-rekam.webp" alt="Cashier phone: one big Start shift button, with the cashier on duty shown">
             <figcaption>Cashier phone: sign in with a PIN, then one big button to start the shift. Audio is recorded only between Start and Finish.</figcaption>
           </figure>
-          <p class="flow" data-icons="radio,mic,text,list,message,chart">Proximity sensor (ESP32) → recorder → Whisper transcription → rule-based SOP score → AI coaching note → dashboard</p>
+          <p class="flow" data-icons="radio,mic,text,list,message,chart">Phone or ESP32 sensor → recorder → Whisper transcription → AI judge (verified evidence) → weighted SOP score → dashboard</p>
           <details>
             <summary>Read case study</summary>
             <div class="out" aria-label="What the app produces">
@@ -301,13 +301,13 @@
             <h4>What I built</h4>
             <ul>
               <li>Hardware to software: an ESP32 with a distance sensor starts a recording session when a customer is at the counter.</li>
-              <li>Speech-to-text with faster-whisper, then a <strong>deterministic</strong> score that can be explained rule by rule.</li>
-              <li>The LLM only writes the coaching narrative. If it is down, the system still scores and the demo still runs.</li>
+              <li>Speech-to-text with faster-whisper, then an AI judge decides each SOP rule by meaning. It must cite the transcript line and an exact quote, and the code checks that the quote really exists, so the AI cannot invent evidence.</li>
+              <li>A second pass tries to disprove high-impact decisions. If the AI is down, scoring falls back to a keyword matcher, so a recording is never left unscored.</li>
               <li>Humans can correct transcripts, and the original Whisper text is always kept.</li>
               <li>React PWA dashboard: summary, live view, recordings, SOP rules, and a phone recorder.</li>
             </ul>
             <h4>Stack</h4>
-            <p>Python, FastAPI, faster-whisper, Gemini, React PWA, ESP32 firmware, Docker.</p>
+            <p>Python, FastAPI, faster-whisper, DeepSeek, React PWA, ESP32 firmware, Docker.</p>
           </details>
           <ul class="tags"><li>Speech-to-text</li><li>FastAPI</li><li>React</li><li>ESP32</li><li>LLM</li></ul>
         </article>
