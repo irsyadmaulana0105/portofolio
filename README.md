@@ -19,8 +19,8 @@ Atau lewat CLI: `npx vercel` dari folder ini.
 - Sesuaikan peran kamu di tiap proyek bila kamu bukan pengembang tunggal.
 
 ## Isi
-- `index.html` — halaman utama (11 proyek, About, Skills, Contact)
-- `ppe.html`, `erp.html`, `aksara.html` — halaman studi kasus
+- `index.html` — halaman utama (12 proyek, About, Skills, Contact)
+- `ppe.html`, `erp.html`, `portal.html`, `aksara.html` — halaman studi kasus
 - `assets/` — screenshot dan video (semua dari data contoh/seed)
 - `cv.html`, `cv.pdf`, `cv-draft.md` — CV (masih ada isian kuning; jangan ditautkan sebelum final)
 

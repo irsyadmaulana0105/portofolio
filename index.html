@@ -168,6 +168,39 @@
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>PWA</li></ul>
         </article>
 
+        <!-- Sales document portal -->
+        <article class="card featured" data-cat="biz">
+          <div class="card-top">
+            <span class="badge client">Client work</span>
+            <span class="status wip">In testing</span>
+          </div>
+          <h3>Sales document portal for an automation integrator</h3>
+          <p class="summary">Quotations, purchase orders, delivery notes, project timelines, and a public product catalog in one self-hosted portal. Upload an old quotation and the form fills itself, with doubtful fields flagged.</p>
+          <figure class="shots browser">
+            <img src="assets/portal-read.webp" width="992" height="592" style="height:auto" loading="lazy" alt="Result of reading a quotation PDF: seven fields read, three marked for checking, including a tax note that contradicts the grand total (sample data)">
+            <figcaption>Reading a sample quotation: what was read, and what a person should check</figcaption>
+          </figure>
+          <p class="flow" data-icons="upload,scan,alert,user,check,file">PDF, photo or chat text → text and table reader → doubtful fields flagged → human review → print checklist → letter in the company template</p>
+          <details>
+            <summary>Read case study</summary>
+            <h4>Problem</h4>
+            <p>Quotations, orders, and delivery notes were prepared one by one in Word templates. In one real quotation, a tax note contradicted the grand total on the same page.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>A document reader that rebuilds item tables from word positions in a PDF, with Tesseract OCR for scans. It runs on the company's own server, with no paid API.</li>
+              <li>A tax check that compares the item sum with the stated grand total and shows the conflict instead of hiding it.</li>
+              <li>Letters printed in the company template. Printing unlocks after each field is ticked, and locks again if the content changes.</li>
+              <li>Project timeline, reminders, and a public company profile with a searchable catalog.</li>
+            </ul>
+            <h4>Honest status</h4>
+            <p>All 27 line items and both grand totals matched on two real quotation PDFs. Scans are weaker: one scanned page lost one of ten items, and the portal warned about it. Installation on the company server is next.</p>
+            <h4>Stack</h4>
+            <p>Laravel 12, Filament 3, Livewire, MySQL, Tesseract, Pest. Built on the open-source ERPSAAS project (MIT).</p>
+          </details>
+          <a class="case-link" href="portal.html">Full case study</a>
+          <ul class="tags"><li>Laravel</li><li>Filament</li><li>OCR</li><li>Self-hosted</li></ul>
+        </article>
+
         <!-- Aksara Nusa -->
         <article class="card featured" data-cat="product">
           <div class="card-top">
